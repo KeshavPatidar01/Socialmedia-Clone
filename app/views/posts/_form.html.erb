@@ -1,0 +1,47 @@
+<%= form_with(model: post, class: "max-w-xl mx-auto bg-white dark:bg-gray-900 p-6 rounded-lg shadow-md space-y-6 transition-all") do |form| %>
+
+  <!-- Caption -->
+  <div>
+    <%= form.label :caption, class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" %>
+    <%= form.text_field :caption,
+        class: [
+          "block w-full px-4 py-2 border rounded-md shadow-sm transition duration-200",
+          post.errors[:caption].any? ?
+            "border-red-500 focus:ring-red-400 focus:border-red-500" :
+            "border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+        ] %>
+    
+    <% if post.errors[:caption].any? %>
+      <p class="text-sm text-red-600 mt-1 animate-fade-in">
+        <%= post.errors[:caption].first %>
+      </p>
+    <% end %>
+  </div>
+
+  <!-- Images -->
+  <div>
+    <%= form.label :images, class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" %>
+    <%= form.file_field :images,
+        class: [
+          "block w-full px-4 py-2 border rounded-md shadow-sm transition duration-200",
+          post.errors[:images].any? ?
+            "border-red-500 focus:ring-red-400 focus:border-red-500" :
+            "border-gray-300 focus:ring-blue-500 focus:border-blue-500"
+        ] %>
+
+    <% if post.errors[:images].any? %>
+      <p class="text-sm text-red-600 mt-1 animate-fade-in">
+        <%= post.errors[:images].first %>
+      </p>
+    <% end %>
+  </div>
+
+  <!-- User ID (hidden field for security) -->
+  <%= form.hidden_field :user_id, value: current_user.id %>
+
+  <!-- Submit Button -->
+  <div class="pt-2">
+    <%= form.submit "Create Post",
+        class: "bg-indigo-600 hover:bg-indigo-500 transition-all duration-200 text-white font-semibold px-5 py-2 rounded-md shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400" %>
+  </div>
+<% end %>

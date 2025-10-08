@@ -1,0 +1,21 @@
+<% if user_signed_in? %>
+  <%= form_with(model: [post, comment], class: "space-y-4 mt-6") do |form| %>
+
+    <!-- Comment Field -->
+    <div>
+      <%= form.label :content, "Comment", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" %>
+      <%= form.text_area :content,
+            placeholder: "Type your response...",
+            rows: 2,
+            maxlength:"40",
+            class: "w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-800 dark:text-white dark:border-gray-600 transition duration-200 resize-none" %>
+    </div>
+
+    <!-- Submit Button -->
+    <div>
+      <%= form.submit "Post Comment",
+          class: "bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-5 py-2 rounded-md shadow-md transition duration-200" %>
+    </div>
+
+  <% end %>
+<% end %>

@@ -1,0 +1,86 @@
+<%= turbo_frame_tag dom_id(post) do %>
+  <article class="bg-white dark:bg-gray-800 shadow-md hover:shadow-xl transition-shadow rounded-lg p-6 mb-8 transform hover:-translate-y-1 duration-300">
+
+ 
+
+    <!-- Image -->
+    <% if post.images.any? %>
+      <div class="overflow-hidden rounded-lg shadow-md mb-4">
+        <%= link_to posts_show_path(post), class: "block group" do %>
+        <%= image_tag post.images.first, class: "rounded-lg object-cover h-full w-full " %>
+        <% end %>
+      </div>
+    <% end %>
+
+
+
+       <!-- Title -->
+    <p class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">
+        Caption
+    </p>
+
+        <!-- Caption -->
+    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">
+      <%= post.caption %>
+    </p>
+
+
+    <!-- Timestamp -->
+    <time class="block text-xs text-gray-500 dark:text-gray-400 mb-2">
+      Created <%= time_ago_in_words(post.created_at) %> ago
+    </time>
+
+    <!-- Likes -->
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-sm text-gray-700 dark:text-gray-300">
+        ❤️ <%= pluralize(post.likes.count, 'like') %>
+      </p>
+
+      <% if user_signed_in? %>
+        <% if post.likes.exists?(user_id: current_user.id) %>
+          <%= button_to "Unlike", unlike_post_path(post), method: :delete,
+            class: "text-rose-600 hover:text-rose-700 transition duration-200 font-semibold px-3 py-1 rounded hover:underline" %>
+        <% else %>
+          <%= button_to "Like", like_post_path(post), method: :post,
+            class: "text-indigo-600 hover:text-indigo-800 transition duration-200 font-semibold px-3 py-1 rounded hover:underline" %>
+        <% end %>
+      <% else %>
+        <%= link_to "Like", new_user_session_path,
+          class: "text-indigo-500 hover:text-indigo-700 underline text-sm",
+          data: { turbo_frame: "_top" } %>
+      <% end %>
+    </div>
+
+    <!-- Comment Section with Toggle -->
+    <div x-data="{ showComments: false }" class="mt-6">
+
+      <!-- Toggle Button -->
+      <button
+        @click="showComments = !showComments"
+        class="bg-indigo-100 dark:bg-indigo-700 text-indigo-700 dark:text-white px-4 py-2 rounded-md text-sm font-semibold transition-all hover:bg-indigo-200 dark:hover:bg-indigo-600">
+        <span x-show="!showComments">💬 Show Comments (<%= post.comments.count %>)</span>
+        <span x-show="showComments">🙈 Hide Comments</span>
+      </button>
+
+      <!-- Comments List -->
+      <div x-show="showComments" x-transition.duration.400ms class="mt-4 space-y-4">
+        <% if post.comments.any? %>
+          <ul class="space-y-2">
+            <% post.comments.each do |c| %>
+              <li class="bg-gray-100 dark:bg-gray-700 text-sm p-3 rounded-md">
+                <%= c.content %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-gray-500 text-sm mt-2">No comments yet.</p>
+        <% end %>
+
+        <!-- New Comment Form -->
+        <div class="mt-4">
+          <%= render "comments/form", post: post, comment: Comment.new %>
+        </div>
+      </div>
+    </div>
+  </article>
+<% end %>

@@ -1,0 +1,38 @@
+<div class="max-w-5xl mx-auto px-4 py-10">
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-4xl font-extrabold text-slate-900 dark:text-white mb-2">👤 Profile</h1>
+  </div>
+    <div class="mt-10">
+    <%= link_to "✏️ Edit Profile", edit_user_registration_path,
+      class: "inline-block bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-5 py-3 rounded-md shadow transition-all duration-200" %>
+  </div>
+      <h2 class="text-2xl font-semibold text-indigo-700 dark:text-indigo-400 mb-1"> Post: <%=@post.count %></h2>
+  <!-- Username Display -->
+  <div class="mb-10">
+    <h2 class="text-2xl font-semibold text-indigo-700 dark:text-indigo-400 mb-1">Username</h2>
+    <p class="text-lg text-gray-800 dark:text-gray-200"><%= @username %></p>
+  </div>
+
+
+  <!-- User Posts -->
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <% @post.each do |post| %>
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
+        
+        <!-- Image -->
+        <% if post.images.attached? %>
+          <%= link_to image_tag post.images.first%>
+        <% end %>
+
+        <!-- Post Content -->
+        <div class="p-4">
+          <p class="text-md font-semibold text-slate-800 dark:text-slate-100 mb-2"><%= post.caption %></p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Edit Profile Button -->
+
+</div>

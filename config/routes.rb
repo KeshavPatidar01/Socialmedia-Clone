@@ -1,0 +1,53 @@
+Rails.application.routes.draw do
+     devise_for :users 
+
+    root "pages#home"
+
+    get "posts/show/:id" , to: "posts#show", as: :posts_show
+
+        get "posts/edit/:id" , to: "posts#edit", as: :posts_edit
+
+
+    
+  get "comments/create"
+  get "profile/home"
+  
+
+  resources :posts
+  get "profiles/show" , to: "profiles#show"
+
+
+
+
+  
+devise_for :users , as: :devise_users
+scope "/admin" do
+  resources :users
+end
+
+
+
+
+  resources :posts do
+  member do
+    post "like", to: "posts#like" # /posts/:id/like
+    delete "unlike", to: "posts#unlike" # posts/:id/unlike
+  end
+end
+  resources :posts do
+    resources :comments
+  end
+
+
+
+  
+  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
+  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  get "up" => "rails/health#show", as: :rails_health_check
+
+  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
+  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+
+  # Defines the root path route ("/")
+end
